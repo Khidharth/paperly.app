@@ -1357,7 +1357,7 @@ function persist() {
   store.set('draft', { id: S.id, type: S.type, d: S.d, st: S.st, t: Date.now() });
   saveDoc(S, true);
 }
-function touch() { touch(); queueAutoSave(); }
+function touch() { S.dirty = true; schedule(); queueAutoSave(); }
 function docTitle(d, T) { return d.clientName || d.recipient || d.fullName || d.attendeeName || d.eventTitle || d.personName || d.guestName || d.studentName || d.recipientName || d.bizName || ''; }
 function saveDoc(st, silent) {
   const docs = docsList(); const i = docs.findIndex(x => x.id === st.id);
